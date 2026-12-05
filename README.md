@@ -5,26 +5,6 @@ Moose is an extensive platform for software and data analysis.
 
 Moose is an open-source software. It was started at the Software Composition Group of the University of Bern in 1996 and is currently contributed to and used by several partners. It provides a variety of services such as importing and parsing data, modeling, measuring, querying, mining, and building interactive and visual analysis tools.
 
-## Project dependencies
-
-Moose gathers several projects of [moosetechnology](https://github.com/moosetechnology), loaded by its baseline (`BaselineOfMoose`). An arrow means "loads", as declared in each project's baseline; dependencies outside these projects are not shown.
-
-```mermaid
-flowchart TD
-    Moose --> MooseIDE
-    Moose --> FamixTagging
-    Moose --> FamixReplication
-    Moose --> Famix
-    MooseIDE --> FamixQueries
-    MooseIDE --> FamixTagging
-    MooseIDE --> FamixReplication
-    MooseIDE --> Famix
-    FamixQueries --> FamixTagging
-    FamixTagging --> Famix
-    FamixReplication --> Famix
-    Famix --> Fame
-```
-
 ## Documentation
 
 Please refer to the [moose wiki](https://modularmoose.org/beginners/install-moose/) for the documentation.
@@ -49,7 +29,7 @@ Metacello new
     load
 ```
 
-#### Stable version: Moose 12
+#### Old stable version: Moose 12
 
 Execute this in a Pharo 12 or 13 image:
 ```smalltalk
@@ -61,17 +41,26 @@ Execute this in a Pharo 12 or 13 image:
     do: [ :warning | warning load ]
 ```
 
-#### Old stable version: Moose 11
+## Project dependencies
 
-Execute this in a Pharo 11 or 12 image:
-```smalltalk
-[ Metacello new
-    baseline: 'Moose';
-    repository: 'github://moosetechnology/Moose:v11.x.x/src';
-    load ]
-    on: MCMergeOrLoadWarning
-    do: [ :warning | warning load ]
+Moose gathers several projects of [moosetechnology](https://github.com/moosetechnology), loaded by its baseline (`BaselineOfMoose`). An arrow means "loads", as declared in each project's baseline; dependencies outside these projects are not shown.
+
+```mermaid
+flowchart TD
+    Moose --> MooseIDE
+    Moose --> FamixTagging
+    Moose --> FamixReplication
+    Moose --> Famix
+    MooseIDE --> FamixQueries
+    MooseIDE --> FamixTagging
+    MooseIDE --> FamixReplication
+    MooseIDE --> Famix
+    FamixQueries --> FamixTagging
+    FamixTagging --> Famix
+    FamixReplication --> Famix
+    Famix --> Fame
 ```
+
 
 ### Famix generators
 - Java [VerveineJ](https://modularmoose.org/developers/parsers/verveinej/) / [JDT2Famix](https://github.com/feenkcom/jdt2famix) 

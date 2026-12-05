@@ -625,15 +625,6 @@ d7zb8JqkxgzUqRvtNURbW8FQ7azX3HUSpP0NJSXUxDRXLp+EePw+2t0lVnvEvFronHnLR2DL
 EQgSZN4Lh7ha8iOX1r+GOvWCaR06N0zCW163E4//A3NqClAESQXrAAAAAElFTkSuQmCC'
 ]
 
-{ #category : 'class initialization' }
-MooseConfiguration class >> mooseSettingsOn: aBuilder [
-
-	<systemsettings>
-	(aBuilder group: #moose)
-		label: 'Moose';
-		description: 'Moose settings'
-]
-
 { #category : 'iceberg' }
 MooseConfiguration class >> registerToIceberg [
 
