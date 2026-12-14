@@ -48,7 +48,7 @@ The commit hash is set automatically by the CI (see the `pre-upload-script` in `
 ## 4. Update the CI
 
 The Moose workflows (`.github/workflows/test.yml` and `.github/workflows/test-and-release.yml`) only call the reusable workflows of the [moosetechnology/.github](https://github.com/moosetechnology/.github) repository.
-Their configuration (Pharo versions, image name, release tag) is stored in GitHub variables, not in files.
+Their configuration (Pharo versions, image name, release tag) is stored in two JSON files, not in GitHub variables, because GitHub does not pass variables to pull requests from forks.
 See the [README of moosetechnology/.github](https://github.com/moosetechnology/.github#readme) for details.
 
 ### 4.1 Add the branch to the workflow triggers
@@ -67,27 +67,27 @@ on:
 
 Do it **on both `development` and the new `vN` branch**: GitHub uses the workflow file of the branch that received the push, so a branch missing from its own file will not be built.
 
-### 4.2 Update the organization variable `MOOSE_PHARO_VERSIONS`
+### 4.2 Update `config/moose-pharo-versions.json` in moosetechnology/.github
 
-In the moosetechnology organization settings (Settings > Secrets and variables > Actions > Variables), `MOOSE_PHARO_VERSIONS` maps each Moose version to the Pharo versions it is tested and built on:
+[`config/moose-pharo-versions.json`](https://github.com/moosetechnology/.github/blob/main/config/moose-pharo-versions.json) in the moosetechnology/.github repository maps each Moose version to the Pharo versions it is tested and built on:
 
 ```json
 {
-  "Moose-latest": ["Pharo64-13", "Pharo64-14"],
-  "Moose14": ["Pharo64-14"],
-  "Moose13": ["Pharo64-13", "Pharo64-14"],
-  "Moose12": ["Pharo64-12", "Pharo64-13"]
+  "Moose-latest": ["Pharo64-14", "Pharo64-15"],
+  "Moose14": ["Pharo64-14", "Pharo64-15"],
+  "Moose13": ["Pharo64-13"]
 }
 ```
 
 - Add an entry `MooseN` with the Pharo version(s) compatible with the stable version.
 - Update `Moose-latest` if `development` now targets a new Pharo version.
 
-This variable is shared by all Moosetechnology repositories that use the reusable workflows.
+Change it through a pull request on moosetechnology/.github. The workflows read it from the `main` branch of that repository, so the change applies once it is merged.
+This file is shared by all Moosetechnology repositories that use the reusable workflows.
 
-### 4.3 Update the repository variable `BRANCHES_CONFIGURATION`
+### 4.3 Update `.github/branches-configuration.json`
 
-In the Moose repository settings (Settings > Secrets and variables > Actions > Variables), `BRANCHES_CONFIGURATION` gives, for each branch, its Moose version, the name of the generated image and the release to update:
+`.github/branches-configuration.json` in the Moose repository gives, for each branch, its Moose version, the name of the generated image and the release to update:
 
 ```json
 {
@@ -106,6 +106,9 @@ In the Moose repository settings (Settings > Secrets and variables > Actions > V
 
 - Add an entry for `vN` (`MooseN`, `MooseN-stable`, `vN.x.x`).
 - Set the `development` image name to `MooseN+1-development`.
+
+Like the workflow triggers, the workflows read this file from the branch they run on: make the change **on both `development` and the new `vN` branch**.
+A branch without the file fails its CI in the "Set parameters" job.
 
 The generated images are named `<image-name>-<pharo-version>` (e.g. `Moose13-stable-Pharo64-13.zip`). Pharo Launcher and smalltalkCI download them using these names.
 
