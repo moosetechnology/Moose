@@ -1,0 +1,27 @@
+{
+  "development": {
+    "moose-version": "Moose-latest",
+    "image-name": "Moose14-development",
+    "release-tag": "continuous"
+  },
+  "v13": {
+    "moose-version": "Moose13",
+    "image-name": "Moose13-stable",
+    "release-tag": "v13.x.x"
+  },
+  "v12": {
+    "moose-version": "Moose12",
+    "image-name": "Moose12-stable",
+    "release-tag": "v12.x.x"
+  },
+  "v11": {
+    "moose-version": "Moose11",
+    "image-name": "Moose11-stable",
+    "release-tag": "v11.x.x"
+  },
+  "v10": {
+    "moose-version": "Moose10",
+    "image-name": "Moose10-stable",
+    "release-tag": "v10.x.x"
+  }
+}
