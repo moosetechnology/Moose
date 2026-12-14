@@ -29,7 +29,7 @@ Metacello new
     load
 ```
 
-#### Stable version: Moose 12
+#### Old stable version: Moose 12
 
 Execute this in a Pharo 12 or 13 image:
 ```smalltalk
@@ -41,17 +41,26 @@ Execute this in a Pharo 12 or 13 image:
     do: [ :warning | warning load ]
 ```
 
-#### Old stable version: Moose 11
+## Project dependencies
 
-Execute this in a Pharo 11 or 12 image:
-```smalltalk
-[ Metacello new
-    baseline: 'Moose';
-    repository: 'github://moosetechnology/Moose:v11.x.x/src';
-    load ]
-    on: MCMergeOrLoadWarning
-    do: [ :warning | warning load ]
+Moose gathers several projects of [moosetechnology](https://github.com/moosetechnology), loaded by its baseline (`BaselineOfMoose`). An arrow means "loads", as declared in each project's baseline; dependencies outside these projects are not shown.
+
+```mermaid
+flowchart TD
+    Moose --> MooseIDE
+    Moose --> FamixTagging
+    Moose --> FamixReplication
+    Moose --> Famix
+    MooseIDE --> FamixQueries
+    MooseIDE --> FamixTagging
+    MooseIDE --> FamixReplication
+    MooseIDE --> Famix
+    FamixQueries --> FamixTagging
+    FamixTagging --> Famix
+    FamixReplication --> Famix
+    Famix --> Fame
 ```
+
 
 ### Famix generators
 - Java [VerveineJ](https://modularmoose.org/developers/parsers/verveinej/) / [JDT2Famix](https://github.com/feenkcom/jdt2famix) 
