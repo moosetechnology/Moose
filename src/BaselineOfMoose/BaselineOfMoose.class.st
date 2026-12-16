@@ -40,7 +40,7 @@ BaselineOfMoose >> famixReplication: spec [
 { #category : 'dependencies' }
 BaselineOfMoose >> famixTagging: spec [
 
-	spec baseline: 'FamixTagging' with: [ spec repository: 'github://moosetechnology/FamixTagging:development' ]
+	spec baseline: 'FamixTagging' with: [ spec repository: 'github://moosetechnology/FamixTagging:v1.x.x' ]
 ]
 
 { #category : 'baselines' }
