@@ -13,40 +13,11 @@ BaselineOfMoose >> baseline: spec [
 
 	<baseline>
 	spec for: #common do: [
-		self
-			famix: spec;
-			famixTagging: spec;
-			famixReplication: spec;
-			mooseIDE: spec.
+		spec postLoadDoIt: #installMooseConfigurations.
 
-		spec package: 'Moose-Configuration' with: [ spec requires: #( 'Famix' 'FamixTagging' 'FamixReplication' 'MooseIDE' ) ].
+		self mooseIDE: spec.
 
-		self groups: spec.
-		spec postLoadDoIt: #installMooseConfigurations ]
-]
-
-{ #category : 'dependencies' }
-BaselineOfMoose >> famix: spec [
-
-	spec baseline: 'Famix' with: [ spec repository: 'github://moosetechnology/Famix:development' ]
-]
-
-{ #category : 'dependencies' }
-BaselineOfMoose >> famixReplication: spec [
-
-	spec baseline: 'FamixReplication' with: [ spec repository: 'github://moosetechnology/FamixReplication' ]
-]
-
-{ #category : 'dependencies' }
-BaselineOfMoose >> famixTagging: spec [
-
-	spec baseline: 'FamixTagging' with: [ spec repository: 'github://moosetechnology/FamixTagging:development' ]
-]
-
-{ #category : 'baselines' }
-BaselineOfMoose >> groups: spec [
-
-	spec group: 'Metamodel' with: #( 'Famix' )
+		spec package: 'Moose-Configuration' with: [ spec requires: #( 'MooseIDE' ) ] ]
 ]
 
 { #category : 'actions' }
